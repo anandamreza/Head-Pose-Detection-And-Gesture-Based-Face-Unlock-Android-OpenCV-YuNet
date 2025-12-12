@@ -1,0 +1,107 @@
+// OpenCV Android SDK module – cleaned (no Kotlin plugin)
+
+apply plugin: 'com.android.library'
+apply plugin: 'maven-publish'
+
+def openCVersionName = "4.12.0"
+def openCVersionCode = ((4 * 100 + 12) * 100 + 0) * 10 + 0
+
+println "OpenCV: " + openCVersionName + " " + project.buildscript.sourceFile
+
+android {
+    namespace 'org.opencv'
+    compileSdkVersion 34   // atau 36 kalau Anda memang pakai 36 di :app (pastikan sama)
+
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 34 // atau 36 – samakan dengan :app
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_shared"
+                targets "opencv_jni_shared"
+            }
+        }
+    }
+
+    // CMake helper
+    externalNativeBuild {
+        cmake {
+            path "${project.projectDir}/libcxx_helper/CMakeLists.txt"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug {
+            packagingOptions {
+                doNotStrip '**/*.so'
+            }
+        }
+        release {
+            packagingOptions {
+                doNotStrip '**/*.so'
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+        }
+    }
+
+    sourceSets {
+        main {
+            // Gunakan direktori asli SDK
+            java.srcDirs = ['java/src']
+            res.srcDirs = ['java/res']          // hanya efektif jika folder ada
+            manifest.srcFile 'java/AndroidManifest.xml'
+            jniLibs.srcDirs = ['native/libs']   // ambil .so langsung
+        }
+    }
+
+    buildFeatures {
+        // buildConfig diperlukan oleh beberapa kode OpenCV
+        buildConfig true
+        // prefabPublishing true dibutuhkan jika ingin publish native libs via prefab
+        prefabPublishing true
+    }
+
+    prefab {
+        opencv_jni_shared {
+            headers 'native/jni/include'
+        }
+    }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
+}
+
+// Maven local publishing optional
+publishing {
+    publications {
+        release(MavenPublication) {
+            groupId = 'org.opencv'
+            artifactId = 'opencv'
+            version = openCVersionName
+            afterEvaluate {
+                from components.release
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'myrepo'
+            url = "${project.buildDir}/repo"
+        }
+    }
+}
+
+dependencies {
+    // Tidak butuh apa-apa di sini untuk OpenCV inti
+}

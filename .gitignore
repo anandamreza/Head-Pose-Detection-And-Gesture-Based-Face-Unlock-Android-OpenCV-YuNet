@@ -1,33 +1,73 @@
-# Gradle files
+# ==========================
+# ANDROID / KOTLIN PROJECT
+# ==========================
+
+# Gradle cache & generated files
 .gradle/
 build/
 
-# Local configuration file (sdk path, etc)
+# Local configuration
 local.properties
+*.keystore
+*.jks
 
-# Log/OS Files
-*.log
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
 
-# Android Studio generated files and folders
+# Cache files
 captures/
 .externalNativeBuild/
 .cxx/
+
+# Logs
+*.log
+
+# OS-specific junk
+.DS_Store
+Thumbs.db
+
+# APK / AAB outputs
 *.apk
-output.json
+*.ap_
+*.aab
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+# Gradle wrapper logs
+.gradle/
+gradle/wrapper/gradle-wrapper.jar
 
-# Keystore files
-*.jks
-*.keystore
+# ==========================
+# ANDROID APP MODULE
+# ==========================
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+app/build/
+app/.cxx/
+app/.externalNativeBuild/
+app/release/
+app/debug/
 
-# Android Profiling
-*.hprof
+# ==========================
+# OPENAI / OPENCV / JNI
+# ==========================
+
+# OpenCV temp or extracted files
+opencv_native/
+opencv/.cache/
+
+# ==========================
+# NODE / WEBVIEW (if used)
+# ==========================
+
+node_modules/
+npm-debug.log
+
+# ==========================
+# MISC
+# ==========================
+
+*.class
+*.tmp
+*.bak
+*.swp
